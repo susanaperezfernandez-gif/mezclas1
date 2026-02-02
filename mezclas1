@@ -1,0 +1,603 @@
+index.html
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio de Mezclas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes bubble {
+      0% { transform: translateY(100%) scale(0.5); opacity: 0.8; }
+      100% { transform: translateY(-100%) scale(1); opacity: 0; }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.6); }
+    }
+    
+    @keyframes particle-float {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+    
+    @keyframes success-pop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .shake-animation {
+      animation: shake 0.5s ease-in-out;
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .success-animation {
+      animation: success-pop 0.5s ease-out forwards;
+    }
+    
+    .bubble {
+      animation: bubble 2s ease-in infinite;
+    }
+    
+    .particle {
+      animation: particle-float 4s ease-in-out infinite;
+    }
+    
+    .beaker-liquid {
+      transition: all 0.5s ease;
+    }
+    
+    .drag-item {
+      cursor: grab;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .drag-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .drag-item:active {
+      cursor: grabbing;
+    }
+    
+    .drop-zone {
+      transition: all 0.3s ease;
+    }
+    
+    .drop-zone.drag-over {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+    }
+    
+    .tab-active {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+    }
+    
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+    
+    .card-3d:hover {
+      transform: rotateY(10deg) rotateX(5deg);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-indigo-900 via-purple-900 to-indigo-800 overflow-auto">
+  <div id="app" class="min-h-full w-full p-4 md:p-8"><!-- Header -->
+   <header class="text-center mb-8">
+    <div class="inline-block">
+     <h1 id="main-title" class="text-3xl md:text-5xl font-extrabold text-white mb-2 drop-shadow-lg">🧪 Mezclas: Homogéneas y Heterogéneas</h1>
+     <p id="subtitle" class="text-lg md:text-xl text-indigo-200 font-semibold">2º ESO - Física y Química</p>
+    </div>
+   </header><!-- Navigation Tabs -->
+   <nav class="flex flex-wrap justify-center gap-2 mb-8"><button onclick="showSection('learn')" id="tab-learn" class="tab-active px-6 py-3 rounded-full font-bold text-sm md:text-base transition-all hover:scale-105"> 📚 Aprende </button> <button onclick="showSection('lab')" id="tab-lab" class="px-6 py-3 rounded-full font-bold text-sm md:text-base bg-white/20 text-white transition-all hover:scale-105 hover:bg-white/30"> 🔬 Laboratorio </button> <button onclick="showSection('quiz')" id="tab-quiz" class="px-6 py-3 rounded-full font-bold text-sm md:text-base bg-white/20 text-white transition-all hover:scale-105 hover:bg-white/30"> 🎯 Practica </button>
+   </nav><!-- SECTION: Learn -->
+   <section id="section-learn" class="max-w-6xl mx-auto"><!-- Introduction -->
+    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 md:p-8 mb-8 border border-white/20">
+     <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 flex items-center gap-3"><span class="text-4xl">🤔</span> ¿Qué es una mezcla?</h2>
+     <p class="text-lg text-indigo-100 leading-relaxed">Una <strong class="text-yellow-300">mezcla</strong> es la unión de dos o más sustancias que se pueden separar por métodos físicos. Las sustancias que forman la mezcla mantienen sus propiedades y no reaccionan químicamente entre sí.</p>
+    </div><!-- Types of mixtures -->
+    <div class="grid md:grid-cols-2 gap-6 mb-8"><!-- Homogeneous -->
+     <div class="bg-gradient-to-br from-cyan-500/30 to-blue-600/30 backdrop-blur-lg rounded-3xl p-6 border border-cyan-400/30 card-3d">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-16 h-16 bg-cyan-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg float-animation">
+        💧
+       </div>
+       <h3 class="text-2xl font-bold text-white">Homogéneas</h3>
+      </div><!-- Visual representation -->
+      <div class="relative h-40 bg-gradient-to-b from-cyan-300/50 to-cyan-500/50 rounded-2xl mb-4 overflow-hidden border-4 border-cyan-200/50">
+       <div class="absolute inset-0 flex items-center justify-center"><span class="text-white/80 font-bold text-sm">Aspecto uniforme</span>
+       </div><!-- Uniform particles -->
+       <div class="absolute inset-0">
+        <div class="absolute w-2 h-2 bg-white/40 rounded-full top-1/4 left-1/4"></div>
+        <div class="absolute w-2 h-2 bg-white/40 rounded-full top-1/3 left-1/2"></div>
+        <div class="absolute w-2 h-2 bg-white/40 rounded-full top-1/2 left-1/3"></div>
+        <div class="absolute w-2 h-2 bg-white/40 rounded-full top-2/3 left-2/3"></div>
+        <div class="absolute w-2 h-2 bg-white/40 rounded-full top-3/4 left-1/4"></div>
+        <div class="absolute w-2 h-2 bg-white/40 rounded-full top-1/4 left-3/4"></div>
+       </div>
+      </div>
+      <p class="text-cyan-100 mb-4"><strong>No se distinguen</strong> sus componentes a simple vista. Tienen aspecto uniforme.</p>
+      <div class="space-y-4">
+       <p class="text-cyan-200 font-semibold">✨ Ejemplos:</p>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Glass --> <path d="M 25 20 L 30 80 L 70 80 L 75 20 Z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" /> <!-- Liquid --> <rect x="30" y="40" width="40" height="40" fill="rgba(100, 200, 255, 0.6)" /> <!-- Sugar dissolved --> <circle cx="40" cy="50" r="2" fill="rgba(255,200,100,0.4)" /> <circle cx="60" cy="60" r="2" fill="rgba(255,200,100,0.4)" /> <circle cx="50" cy="70" r="2" fill="rgba(255,200,100,0.4)" />
+         </svg>
+         <p class="text-cyan-200 text-xs font-semibold">Agua con azúcar</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Oxygen molecules (blue) --> <circle cx="20" cy="30" r="3" fill="rgba(100, 150, 255, 0.7)" /> <circle cx="50" cy="20" r="3" fill="rgba(100, 150, 255, 0.7)" /> <circle cx="80" cy="35" r="3" fill="rgba(100, 150, 255, 0.7)" /> <!-- Nitrogen molecules (purple) --> <circle cx="30" cy="60" r="3" fill="rgba(150, 100, 255, 0.7)" /> <circle cx="70" cy="70" r="3" fill="rgba(150, 100, 255, 0.7)" /> <circle cx="40" cy="80" r="3" fill="rgba(150, 100, 255, 0.7)" /> <!-- Background gradient --> <rect width="100" height="100" fill="rgba(200, 220, 255, 0.2)" />
+         </svg>
+         <p class="text-cyan-200 text-xs font-semibold">Aire</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Bronze (yellowish-copper color mixed evenly) --> <rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" rx="5" /> <circle cx="25" cy="25" r="4" fill="rgba(184, 134, 11, 0.8)" /> <circle cx="75" cy="30" r="5" fill="rgba(184, 134, 11, 0.8)" /> <circle cx="50" cy="50" r="4" fill="rgba(184, 134, 11, 0.8)" /> <circle cx="30" cy="70" r="5" fill="rgba(184, 134, 11, 0.8)" /> <circle cx="75" cy="75" r="4" fill="rgba(184, 134, 11, 0.8)" /> <!-- Fill background --> <rect width="100" height="100" fill="rgba(184, 134, 11, 0.2)" />
+         </svg>
+         <p class="text-cyan-200 text-xs font-semibold">Bronce</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Glass --> <path d="M 25 20 L 30 80 L 70 80 L 75 20 Z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" /> <!-- Vinegar liquid (brownish transparent) --> <rect x="30" y="40" width="40" height="40" fill="rgba(150, 100, 30, 0.6)" /> <!-- Particles mixed uniformly --> <circle cx="35" cy="50" r="1.5" fill="rgba(100,70,20,0.6)" /> <circle cx="65" cy="60" r="1.5" fill="rgba(100,70,20,0.6)" /> <circle cx="50" cy="70" r="1.5" fill="rgba(100,70,20,0.6)" />
+         </svg>
+         <p class="text-cyan-200 text-xs font-semibold">Vinagre</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Heterogeneous -->
+     <div class="bg-gradient-to-br from-orange-500/30 to-red-600/30 backdrop-blur-lg rounded-3xl p-6 border border-orange-400/30 card-3d">
+      <div class="flex items-center gap-3 mb-4">
+       <div class="w-16 h-16 bg-orange-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg float-animation" style="animation-delay: 0.5s;">
+        🥗
+       </div>
+       <h3 class="text-2xl font-bold text-white">Heterogéneas</h3>
+      </div><!-- Visual representation -->
+      <div class="relative h-40 bg-gradient-to-b from-amber-200/50 to-orange-400/50 rounded-2xl mb-4 overflow-hidden border-4 border-orange-200/50">
+       <div class="absolute inset-0 flex items-center justify-center"><span class="text-white/80 font-bold text-sm">Componentes visibles</span>
+       </div><!-- Different particles -->
+       <div class="absolute inset-0">
+        <div class="absolute w-4 h-4 bg-red-500 rounded-full top-1/4 left-1/4 particle"></div>
+        <div class="absolute w-3 h-3 bg-green-500 rounded-full top-1/3 left-1/2 particle" style="animation-delay: 0.5s;"></div>
+        <div class="absolute w-5 h-5 bg-yellow-400 rounded-full top-1/2 left-1/3 particle" style="animation-delay: 1s;"></div>
+        <div class="absolute w-3 h-3 bg-blue-500 rounded-full top-2/3 left-2/3 particle" style="animation-delay: 1.5s;"></div>
+        <div class="absolute w-4 h-4 bg-purple-500 rounded-full top-3/4 left-1/4 particle" style="animation-delay: 2s;"></div>
+        <div class="absolute w-3 h-3 bg-pink-500 rounded-full top-1/4 left-3/4 particle" style="animation-delay: 2.5s;"></div>
+       </div>
+      </div>
+      <p class="text-orange-100 mb-4"><strong>Se distinguen</strong> sus componentes a simple vista o con instrumentos sencillos.</p>
+      <div class="space-y-4">
+       <p class="text-orange-200 font-semibold">✨ Ejemplos:</p>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Plate/Bowl --> <rect x="15" y="20" width="70" height="50" fill="rgba(200,150,100,0.2)" stroke="rgba(200,150,100,0.5)" stroke-width="2" rx="3" /> <!-- Lettuce (green) --> <circle cx="35" cy="45" r="8" fill="rgba(100, 200, 100, 0.8)" /> <!-- Tomato (red) --> <circle cx="65" cy="50" r="7" fill="rgba(200, 80, 80, 0.8)" /> <!-- Carrot (orange) --> <circle cx="50" cy="35" r="6" fill="rgba(255, 150, 80, 0.8)" /> <!-- Dressing (drops) --> <circle cx="45" cy="55" r="3" fill="rgba(200, 120, 30, 0.6)" /> <circle cx="55" cy="58" r="2" fill="rgba(200, 120, 30, 0.6)" />
+         </svg>
+         <p class="text-orange-200 text-xs font-semibold">Ensalada</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Container --> <rect x="20" y="30" width="60" height="50" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" rx="3" /> <!-- Water (blue) --> <rect x="20" y="50" width="60" height="30" fill="rgba(100, 180, 255, 0.5)" /> <!-- Sand (tan/yellow) --> <rect x="20" y="30" width="60" height="20" fill="rgba(220, 180, 80, 0.6)" /> <!-- Sand particles in water --> <circle cx="35" cy="60" r="2" fill="rgba(220, 180, 80, 0.7)" /> <circle cx="65" cy="65" r="2" fill="rgba(220, 180, 80, 0.7)" /> <circle cx="45" cy="70" r="2" fill="rgba(220, 180, 80, 0.7)" />
+         </svg>
+         <p class="text-orange-200 text-xs font-semibold">Arena y agua</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Rock/Granite with visible crystals --> <rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" rx="5" /> <!-- Gray base (granite background) --> <rect width="100" height="100" fill="rgba(100, 100, 110, 0.3)" rx="5" /> <!-- Feldspar (light pink/white) --> <polygon points="25,25 45,20 50,40 30,45" fill="rgba(220, 180, 180, 0.8)" /> <!-- Mica (darker) --> <polygon points="55,35 75,30 78,50 58,55" fill="rgba(80, 80, 90, 0.8)" /> <!-- Quartz (clear/light) --> <circle cx="35" cy="70" r="12" fill="rgba(200, 200, 210, 0.7)" /> <!-- Crystals visible --> <circle cx="60" cy="70" r="10" fill="rgba(150, 150, 160, 0.7)" />
+         </svg>
+         <p class="text-orange-200 text-xs font-semibold">Granito</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3 text-center">
+         <svg class="w-full h-24 mb-2" viewbox="0 0 100 100"><!-- Glass --> <path d="M 25 20 L 30 80 L 70 80 L 75 20 Z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" /> <!-- Milk (white base) --> <rect x="30" y="35" width="40" height="45" fill="rgba(240, 240, 240, 0.7)" /> <!-- Fat globules (heterogeneous) --> <circle cx="40" cy="45" r="2.5" fill="rgba(255, 220, 100, 0.6)" /> <circle cx="65" cy="50" r="2" fill="rgba(255, 220, 100, 0.6)" /> <circle cx="50" cy="60" r="3" fill="rgba(255, 220, 100, 0.6)" /> <circle cx="35" cy="70" r="2" fill="rgba(255, 220, 100, 0.6)" /> <circle cx="60" cy="72" r="2.5" fill="rgba(255, 220, 100, 0.6)" />
+         </svg>
+         <p class="text-orange-200 text-xs font-semibold">Leche</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Key difference -->
+    <div class="bg-gradient-to-r from-purple-500/30 to-pink-500/30 backdrop-blur-lg rounded-3xl p-6 border border-purple-400/30">
+     <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><span class="text-2xl">💡</span> Diferencia clave</h3>
+     <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-white/10 rounded-2xl p-4">
+       <p class="text-purple-100"><strong class="text-cyan-300">Homogénea:</strong> Si miras una gota de cualquier parte, se verá <em>exactamente igual</em>.</p>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-4">
+       <p class="text-purple-100"><strong class="text-orange-300">Heterogénea:</strong> Puedes ver <em>diferentes partes</em> o componentes en la mezcla.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- SECTION: Lab -->
+   <section id="section-lab" class="max-w-6xl mx-auto hidden">
+    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 md:p-8 border border-white/20">
+     <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center gap-3"><span class="text-4xl">🔬</span> Laboratorio Virtual</h2>
+     <p class="text-indigo-200 mb-6">Arrastra cada mezcla al vaso correspondiente</p><!-- Score -->
+     <div class="flex justify-center mb-6">
+      <div class="bg-white/20 rounded-full px-6 py-2 flex items-center gap-3"><span class="text-white font-bold">Puntuación:</span> <span id="score" class="text-2xl font-extrabold text-yellow-300">0</span> <span class="text-white">/</span> <span id="total" class="text-xl text-white">8</span>
+      </div>
+     </div><!-- Drop zones -->
+     <div class="grid md:grid-cols-2 gap-8 mb-8"><!-- Homogeneous beaker -->
+      <div id="zone-homogenea" class="drop-zone bg-gradient-to-b from-cyan-500/20 to-cyan-600/40 rounded-3xl p-6 border-4 border-dashed border-cyan-400/50 min-h-64" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'homogenea')">
+       <div class="text-center mb-4">
+        <div class="text-6xl mb-2">
+         🧪
+        </div>
+        <h3 class="text-xl font-bold text-cyan-300">HOMOGÉNEAS</h3>
+        <p class="text-cyan-200 text-sm">Suelta aquí las mezclas uniformes</p>
+       </div>
+       <div id="dropped-homogenea" class="flex flex-wrap gap-2 justify-center"></div>
+      </div><!-- Heterogeneous beaker -->
+      <div id="zone-heterogenea" class="drop-zone bg-gradient-to-b from-orange-500/20 to-orange-600/40 rounded-3xl p-6 border-4 border-dashed border-orange-400/50 min-h-64" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'heterogenea')">
+       <div class="text-center mb-4">
+        <div class="text-6xl mb-2">
+         🫙
+        </div>
+        <h3 class="text-xl font-bold text-orange-300">HETEROGÉNEAS</h3>
+        <p class="text-orange-200 text-sm">Suelta aquí las mezclas con componentes visibles</p>
+       </div>
+       <div id="dropped-heterogenea" class="flex flex-wrap gap-2 justify-center"></div>
+      </div>
+     </div><!-- Draggable items -->
+     <div class="bg-white/10 rounded-2xl p-6">
+      <h4 class="text-white font-bold mb-4 text-center">🧪 Arrastra las mezclas:</h4>
+      <div id="mixtures-container" class="flex flex-wrap gap-3 justify-center"><!-- Items will be generated by JS -->
+      </div>
+     </div><!-- Reset button -->
+     <div class="text-center mt-6"><button onclick="resetLab()" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold rounded-full hover:scale-105 transition-transform shadow-lg"> 🔄 Reiniciar Laboratorio </button>
+     </div>
+    </div><!-- Feedback message -->
+    <div id="lab-feedback" class="hidden mt-6 text-center">
+     <div class="inline-block bg-green-500/30 backdrop-blur-lg rounded-2xl px-8 py-4 border border-green-400/50">
+      <p class="text-2xl font-bold text-green-300">🎉 ¡Excelente trabajo!</p>
+      <p class="text-green-200">Has clasificado todas las mezclas correctamente</p>
+     </div>
+    </div>
+   </section><!-- SECTION: Quiz -->
+   <section id="section-quiz" class="max-w-4xl mx-auto hidden">
+    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 md:p-8 border border-white/20">
+     <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3"><span class="text-4xl">🎯</span> Pon a prueba tus conocimientos</h2><!-- Progress bar -->
+     <div class="mb-6">
+      <div class="flex justify-between text-white mb-2"><span>Pregunta <span id="current-question">1</span> de <span id="total-questions">5</span></span> <span>Aciertos: <span id="quiz-score" class="text-yellow-300 font-bold">0</span></span>
+      </div>
+      <div class="h-3 bg-white/20 rounded-full overflow-hidden">
+       <div id="progress-bar" class="h-full bg-gradient-to-r from-green-400 to-emerald-500 transition-all duration-500" style="width: 20%"></div>
+      </div>
+     </div><!-- Question container -->
+     <div id="quiz-container"><!-- Question card -->
+      <div id="question-card" class="bg-white/10 rounded-2xl p-6 mb-6">
+       <p id="question-text" class="text-xl text-white font-semibold mb-4"></p>
+       <div id="question-visual" class="mb-4"></div>
+      </div><!-- Options -->
+      <div id="options-container" class="grid gap-3"></div>
+     </div><!-- Quiz result -->
+     <div id="quiz-result" class="hidden text-center py-8">
+      <div id="result-icon" class="text-8xl mb-4"></div>
+      <h3 id="result-title" class="text-3xl font-bold text-white mb-2"></h3>
+      <p id="result-message" class="text-xl text-indigo-200 mb-6"></p><button onclick="resetQuiz()" class="px-8 py-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold rounded-full hover:scale-105 transition-transform shadow-lg text-lg"> 🔄 Intentar de nuevo </button>
+     </div>
+    </div>
+   </section>
+  </div>
+  <script>
+    // Config
+    const defaultConfig = {
+      main_title: '🧪 Mezclas: Homogéneas y Heterogéneas',
+      subtitle: '2º ESO - Física y Química',
+      primary_color: '#6366f1',
+      secondary_color: '#8b5cf6',
+      background_color: '#312e81',
+      text_color: '#e0e7ff',
+      accent_color: '#fbbf24'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Lab data
+    const mixtures = [
+      { id: 'agua-azucar', name: '🥤 Agua con azúcar', type: 'homogenea' },
+      { id: 'ensalada', name: '🥗 Ensalada', type: 'heterogenea' },
+      { id: 'aire', name: '🌬️ Aire', type: 'homogenea' },
+      { id: 'arena-agua', name: '🏖️ Arena y agua', type: 'heterogenea' },
+      { id: 'bronce', name: '🥄 Bronce', type: 'homogenea' },
+      { id: 'granito', name: '🪨 Granito', type: 'heterogenea' },
+      { id: 'vinagre', name: '🍷 Vinagre', type: 'homogenea' },
+      { id: 'pizza', name: '🍕 Pizza', type: 'heterogenea' }
+    ];
+
+    let labScore = 0;
+    let placedItems = [];
+
+    // Quiz data
+    const questions = [
+      {
+        question: '¿Qué tipo de mezcla es el agua con sal disuelta?',
+        options: ['Homogénea', 'Heterogénea', 'No es una mezcla', 'Depende de la cantidad'],
+        correct: 0,
+        explanation: 'El agua salada es homogénea porque no podemos distinguir la sal a simple vista.'
+      },
+      {
+        question: '¿Cuál de estas mezclas es heterogénea?',
+        options: ['Agua con azúcar', 'Aire', 'Aceite y agua', 'Vinagre'],
+        correct: 2,
+        explanation: 'El aceite y agua no se mezclan y podemos ver claramente las dos fases.'
+      },
+      {
+        question: '¿Por qué el aire es una mezcla homogénea?',
+        options: ['Porque está caliente', 'Porque no podemos ver sus componentes separados', 'Porque es un gas', 'Porque contiene oxígeno'],
+        correct: 1,
+        explanation: 'El aire es homogéneo porque sus gases están perfectamente mezclados y no los distinguimos.'
+      },
+      {
+        question: '¿Qué característica define a una mezcla heterogénea?',
+        options: ['Es líquida', 'Es sólida', 'Se pueden distinguir sus componentes', 'Está fría'],
+        correct: 2,
+        explanation: 'En las mezclas heterogéneas podemos ver o distinguir sus diferentes componentes.'
+      },
+      {
+        question: '¿La leche es una mezcla homogénea o heterogénea?',
+        options: ['Homogénea, porque parece uniforme', 'Heterogénea, porque tiene grasa en suspensión', 'No es una mezcla', 'Las dos cosas'],
+        correct: 1,
+        explanation: 'La leche es heterogénea porque tiene gotitas de grasa suspendidas, aunque no las veamos fácilmente.'
+      }
+    ];
+
+    let currentQuestion = 0;
+    let quizScore = 0;
+
+    // Initialize
+    function init() {
+      initLab();
+      loadQuestion();
+    }
+
+    // Section navigation
+    function showSection(section) {
+      document.querySelectorAll('[id^="section-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`section-${section}`).classList.remove('hidden');
+      
+      document.querySelectorAll('[id^="tab-"]').forEach(el => {
+        el.classList.remove('tab-active');
+        el.classList.add('bg-white/20', 'text-white');
+      });
+      
+      const activeTab = document.getElementById(`tab-${section}`);
+      activeTab.classList.add('tab-active');
+      activeTab.classList.remove('bg-white/20', 'text-white');
+    }
+
+    // Lab functions
+    function initLab() {
+      const container = document.getElementById('mixtures-container');
+      container.innerHTML = '';
+      
+      const shuffled = [...mixtures].sort(() => Math.random() - 0.5);
+      
+      shuffled.forEach(mixture => {
+        if (!placedItems.includes(mixture.id)) {
+          const item = document.createElement('div');
+          item.className = 'drag-item px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl text-white font-semibold shadow-lg';
+          item.draggable = true;
+          item.id = mixture.id;
+          item.dataset.type = mixture.type;
+          item.textContent = mixture.name;
+          item.ondragstart = handleDragStart;
+          container.appendChild(item);
+        }
+      });
+    }
+
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', e.target.id);
+      e.target.style.opacity = '0.5';
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, zoneType) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      
+      const id = e.dataTransfer.getData('text/plain');
+      const item = document.getElementById(id);
+      
+      if (!item) return;
+      
+      item.style.opacity = '1';
+      const mixture = mixtures.find(m => m.id === id);
+      
+      if (mixture.type === zoneType) {
+        // Correct!
+        labScore++;
+        document.getElementById('score').textContent = labScore;
+        placedItems.push(id);
+        
+        const droppedContainer = document.getElementById(`dropped-${zoneType}`);
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-1 bg-white/30 rounded-full text-white text-sm success-animation';
+        badge.textContent = mixture.name;
+        droppedContainer.appendChild(badge);
+        
+        item.remove();
+        
+        // Check if complete
+        if (labScore === mixtures.length) {
+          document.getElementById('lab-feedback').classList.remove('hidden');
+        }
+      } else {
+        // Wrong - shake animation
+        item.classList.add('shake-animation');
+        setTimeout(() => item.classList.remove('shake-animation'), 500);
+      }
+    }
+
+    function resetLab() {
+      labScore = 0;
+      placedItems = [];
+      document.getElementById('score').textContent = '0';
+      document.getElementById('dropped-homogenea').innerHTML = '';
+      document.getElementById('dropped-heterogenea').innerHTML = '';
+      document.getElementById('lab-feedback').classList.add('hidden');
+      initLab();
+    }
+
+    // Quiz functions
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('current-question').textContent = currentQuestion + 1;
+      document.getElementById('question-text').textContent = q.question;
+      document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      
+      q.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full p-4 bg-white/10 hover:bg-white/20 rounded-xl text-white font-semibold text-left transition-all hover:scale-102 border border-white/20';
+        btn.innerHTML = `<span class="inline-block w-8 h-8 bg-white/20 rounded-full text-center mr-3">${String.fromCharCode(65 + index)}</span>${option}`;
+        btn.onclick = () => checkAnswer(index);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[currentQuestion];
+      const buttons = document.querySelectorAll('#options-container button');
+      
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        if (index === q.correct) {
+          btn.className = btn.className.replace('bg-white/10', 'bg-green-500/50');
+          btn.innerHTML = btn.innerHTML + ' ✅';
+        } else if (index === selected && selected !== q.correct) {
+          btn.className = btn.className.replace('bg-white/10', 'bg-red-500/50');
+          btn.innerHTML = btn.innerHTML + ' ❌';
+        }
+      });
+      
+      if (selected === q.correct) {
+        quizScore++;
+        document.getElementById('quiz-score').textContent = quizScore;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          loadQuestion();
+        } else {
+          showQuizResult();
+        }
+      }, 1500);
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      
+      const percentage = (quizScore / questions.length) * 100;
+      let icon, title, message;
+      
+      if (percentage === 100) {
+        icon = '🏆';
+        title = '¡Perfecto!';
+        message = '¡Eres un experto en mezclas!';
+      } else if (percentage >= 60) {
+        icon = '🌟';
+        title = '¡Muy bien!';
+        message = 'Has demostrado buenos conocimientos sobre mezclas.';
+      } else {
+        icon = '📚';
+        title = '¡Sigue practicando!';
+        message = 'Repasa la sección "Aprende" y vuelve a intentarlo.';
+      }
+      
+      document.getElementById('result-icon').textContent = icon;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-message').textContent = `${message} Puntuación: ${quizScore}/${questions.length}`;
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      quizScore = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      loadQuestion();
+    }
+
+    // Element SDK
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+      
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Start app
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c7add98b25d4ffb',t:'MTc3MDA0NzY1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
